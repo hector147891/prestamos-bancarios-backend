@@ -1,0 +1,36 @@
+server:
+  port: 5000
+
+spring:
+  application:
+    name: command-service
+  data:
+    mongodb:
+      host: localhost
+      port: 27017
+      database: bankingAccount
+      username: hector15933
+      password: 5Tsabaean_2
+      authentication-database: admin
+  kafka:
+    producer:
+      bootstrap-servers: localhost:9092
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+  # Configuración de Multipart File Upload
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 50MB
+      max-request-size: 50MB
+
+  # Configuración de Content Negotiation
+  mvc:
+    contentnegotiation:
+      favor-parameter: true
+      media-types:
+        pdf: application/pdf
+    pathmatch:
+      matching-strategy: ant-path-matcher
+
+

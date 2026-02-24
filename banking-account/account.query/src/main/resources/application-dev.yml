@@ -1,0 +1,51 @@
+server:
+  port: 5001
+
+spring:
+  application:
+    name: query-service
+
+  # Configuración de JPA y Base de Datos
+  jpa:
+    database-platform: org.hibernate.dialect.MySQL8Dialect
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/bankingAccount?createDatabaseIfNotExist=true
+    username: root
+    password: 5Tsabaean_2
+
+  # Configuración de Kafka
+  kafka:
+    listener:
+      ack-mode: MANUAL_IMMEDIATE
+    consumer:
+      bootstrap-servers: localhost:9092
+      group-id: bankaccConsumer
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        node:
+          id: 0
+        spring:
+          json:
+            trusted:
+              packages: '*'
+
+  # Configuración de Multipart File Upload
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+  # Configuración de Content Negotiation
+  mvc:
+    contentnegotiation:
+      favor-parameter: true
+      media-types:
+        pdf: application/pdf
+    pathmatch:
+      matching-strategy: ant-path-matcher

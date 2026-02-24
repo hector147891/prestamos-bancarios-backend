@@ -1,0 +1,72 @@
+# Copyright VMware, Inc.
+# SPDX-License-Identifier: APACHE-2.0
+
+version: "2"
+
+services:
+  command-service:
+    build:  account.cmd
+    ports:
+      - "5000:5000"
+    links:
+      - kafka-cluster
+      - mongodb
+  query-service:
+    build:  account.query
+    ports:
+      - "5001:5001"
+    links:
+      - kafka-cluster
+      - mysql
+  kafka-cluster:
+    image: landoop/fast-data-dev:cp3.3.0
+    environment:
+      ADV_HOST: localhost     # Change to 192.168.99.100 if using Docker Toolbox
+      RUNTESTS: 0                 # Disable Running tests so the cluster starts faster
+    ports:
+      - 2181:2181                 # Zookeeper
+      - 3030:3030                 # Landoop UI
+      - 8081-8083:8081-8083       # REST Proxy, Schema Registry, Kafka Connect ports
+      - 9581-9585:9581-9585       # JMX Ports
+      - 9092:9092                 # Kafka Broker
+    volumes:
+      - kafka_data:/var/lib/kafka/data
+  mysql:
+    image: mysql:8.0.4
+    restart: always
+    environment:
+      MYSQL_DATABASE: 'kafkaConnectDB'
+      MYSQL_USER: 'hector15933'
+      MYSQL_PASSWORD: '5Tsabaean_2'
+      MYSQL_ROOT_PASSWORD: '5Tsabaean_2'
+    ports:
+      - '3306:3306'
+    expose:
+      - '3306'
+    volumes:
+      - mysql_data:/var/lib/mysql
+  postgres:
+    image: postgres:9.5-alpine
+    environment:
+      POSTGRES_USER: hector15933     # define credentials
+      POSTGRES_PASSWORD: hector15933 # define credentials
+      POSTGRES_DB: kafkaConnectDB       # define database
+    ports:
+      - 5432:5432                 # Postgres port
+  mongodb:
+    image: mongo:5.0.5
+    restart: always
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: "hector15933"
+      MONGO_INITDB_ROOT_PASSWORD: "5Tsabaean_2"
+    ports:
+      - 27017:27017
+    volumes:
+      - mongodb_data:/data/db
+volumes:
+  kafka_data:
+    driver: local
+  mysql_data:
+    driver: local
+  mongodb_data:
+    driver: local

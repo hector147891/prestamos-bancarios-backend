@@ -1,0 +1,24 @@
+server:
+  port: 5000
+
+spring:
+  application:
+    name: command-service
+  data:
+    mongodb:
+      host: mongodb
+      port: 27017
+      database: bankingAccount
+      username: hector15933
+      password: 5Tsabaean_2
+      authentication-database: admin
+  kafka:
+    producer:
+      bootstrap-servers: kafka-cluster:9092
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+  mvc:
+    pathmatch:
+      matching-strategy: ant-path-matcher
+
+
